@@ -22,7 +22,7 @@ export async function setupConditions(context: BrowserContext, page: Page, c: Co
     await context.addInitScript(`document.addEventListener("DOMContentLoaded",()=>{document.documentElement.style.fontSize="${c.text_scale}%"})`);
     notes.push(`text scale ${c.text_scale}% is applied as a root font-size change; it matches browser text zoom only for sites sized in rem or em`);
   }
-  if (c.cookies === "declined") await context.addInitScript(() => { Object.defineProperty(document, "cookie", { get: () => "", set: () => {} }); });
+  if (c.cookies === "declined") await context.addInitScript(`Object.defineProperty(document, "cookie", { get: () => "", set: () => {} })`);
   if (c.translate) notes.push("browser translation is not emulated; the condition was recorded but not applied");
   return notes;
 }
